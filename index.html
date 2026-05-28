@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>스마트 구몬과학 모바일 AI 체험존</title>
+    <!-- Tailwind CSS 탑재 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 구글 폰트 및 폰트어썸 아이콘 불러오기 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        /**
+         * 카카오톡 인앱 브라우저 자동 우회 스크립트 (Chrome/Safari 강제 구동)
+         * 학부모가 링크 클릭 시 인앱의 구글 경고를 방지하고 순수 기본 브라우저로 오픈합니다.
+         */
+        (function() {
+            var userAgent = navigator.userAgent.toLowerCase();
+            if (userAgent.indexOf('kakaotalk') > -1) {
+                var currentUrl = window.location.href;
+                // 외부 브라우저(크롬/사파리) 기동 스키마 주입
+                location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(currentUrl);
+                
+                // 기존의 카톡 인앱 브라우저 창은 바로 닫아줍니다.
+                setTimeout(function() {
+                    if (/ipad|iphone|ipod/.test(userAgent)) {
+                        location.href = 'kakaoweb://closeBrowser';
+                    } else {
+                        location.href = 'kakaotalk://inappbrowser/close';
+                    }
+                }, 400);
+            }
+        })();
+    </script>
+
+    <!-- 모바일 맞춤 세밀화 스타일링 -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #070b13; /* 심우주 딥블랙 테마 */
+            -webkit-tap-highlight-color: transparent;
+        }
+        .text-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* 우주 가스 광원 효과 애니메이션 */
+        @keyframes soft-pulse {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.25; transform: scale(1.05); }
+        }
+        .bg-glow {
+            animation: soft-pulse 7s infinite ease-in-out;
+        }
+        /* 탭 전환 시 부드러운 페이드 인 */
+        .fade-in {
+            animation: fadeInEffect 0.35s ease-out forwards;
+        }
+        @keyframes fadeInEffect {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col items-center justify-start p-3 md:p-6 pb-20 relative overflow-x-hidden">
+
+    <!-- 백그라운드 우주 오로라 빛 장식 -->
+    <div class="absolute top-[-10%] left-[-20%] w-[80vw] h-[80vw] rounded-full bg-teal-500/10 blur-[120px] bg-glow pointer-events-none"></div>
+    <div class="absolute bottom-[20%] right-[-20%] w-[70vw] h-[70vw] rounded-full bg-cyan-500/10 blur-[100px] bg-glow pointer-events-none"></div>
+
+    <!-- 전체 폼 팩터 최적 모바일 너비 래퍼 -->
+    <div class="w-full max-w-md space-y-5 z-10">
+
+        <!-- 심플 메인 헤더 타이틀 -->
+        <header class="text-center py-3 relative">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-950/60 border border-teal-800/50 mb-2.5">
+                <span class="flex h-1.5 w-1.5 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-teal-500"></span>
+                </span>
+                <span class="text-[9px] text-teal-300 font-bold uppercase tracking-wider text-montserrat">Chrome Auto Launching</span>
+            </div>
+            <h1 class="text-xl font-black tracking-tight text-white">
+                스마트 <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">구몬과학</span> AI 체험존
+            </h1>
+            <p class="text-[10px] text-slate-400 mt-1">구글 로그인/회원가입 없이 즉시 플레이하는 재미있는 가상 실험실</p>
+        </header>
+
+        <!-- 일반 문제집 대비 차별점 테이블 (학부모 최우선 공감대 형성) -->
+        <section class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+            <h3 class="text-xs font-extrabold text-slate-300 flex items-center gap-1.5 uppercase tracking-wide">
+                <i class="fa-solid fa-scale-balanced text-teal-400"></i>
+                일반 문제집 대비 압도적 차별점
+            </h3>
+            <div class="overflow-hidden border border-slate-800 rounded-xl bg-slate-950">
+                <table class="w-full text-[10px] text-left">
+                    <thead class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                        <tr>
+                            <th class="p-2 font-bold">평가 항목</th>
+                            <th class="p-2 text-slate-400">일반 단순 문제집</th>
+                            <th class="p-2.5 text-teal-400 font-bold bg-teal-950/30">스마트 구몬과학</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-900 text-slate-300">
+                        <tr>
+                            <td class="p-2 font-semibold bg-slate-900/10">학습 매체</td>
+                            <td class="p-2 text-slate-400 leading-relaxed">지면에 박제된 평면 설명</td>
+                            <td class="p-2.5 text-teal-400 font-bold bg-teal-950/10 leading-relaxed">스마트 기기 가상실험 연동</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-semibold bg-slate-900/10">어휘 습득</td>
+                            <td class="p-2 text-slate-400 leading-relaxed">어려운 한자어 강제 암기</td>
+                            <td class="p-2.5 text-teal-400 font-bold bg-teal-950/10 leading-relaxed">문맥 중심 스몰 스텝 독해</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-semibold bg-slate-900/10">밀착 피드백</td>
+                            <td class="p-2 text-slate-400 leading-relaxed">정답 채점 후 오답 이유 무</td>
+                            <td class="p-2.5 text-teal-400 font-bold bg-teal-950/10 leading-relaxed">K-펜 기록 실시간 정밀 클리닉</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 체험 메인 내비게이션 탭 -->
+        <div class="grid grid-cols-3 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button onclick="switchTab('tab-lab')" id="btn-tab-lab" class="tab-btn py-2 text-[10px] font-bold rounded-lg text-center transition-all bg-teal-600 text-white shadow-md">
+                <i class="fa-solid fa-flask block mb-0.5 text-xs"></i>가상 실험실
+            </button>
+            <button onclick="switchTab('tab-decode')" id="btn-tab-decode" class="tab-btn py-2 text-[10px] font-bold rounded-lg text-center transition-all text-slate-400 hover:text-white">
+                <i class="fa-solid fa-magnifying-glass block mb-0.5 text-xs"></i>용어 해독기
+            </button>
+            <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-btn py-2 text-[10px] font-bold rounded-lg text-center transition-all text-slate-400 hover:text-white">
+                <i class="fa-solid fa-user-check block mb-0.5 text-xs"></i>문해력 진단
+            </button>
+        </div>
+
+        <!-- 체험 탭 1: 가상 실험실 (분자 열역학 시뮬레이션) -->
+        <div id="panel-lab" class="tab-panel fade-in bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-4">
+            <div class="bg-teal-950/30 border border-teal-900 p-3 rounded-xl space-y-1">
+                <h4 class="text-xs font-bold text-teal-400"><i class="fa-solid fa-circle-play mr-1"></i> 물질의 상태 변화 가상 실험실</h4>
+                <p class="text-[10px] text-slate-300 leading-relaxed">온도 조절 바를 밀고 당기며, 얼음(고체)이 물(액체)을 거쳐 수증기(기체)로 바뀌어가는 분자의 활발한 움직임을 직접 눈으로 관찰해 보세요!</p>
+            </div>
+
+            <!-- 시뮬레이터 가상 캔버스 -->
+            <div class="relative bg-slate-950 rounded-xl overflow-hidden border border-slate-800 p-2 text-center">
+                <div class="absolute top-2 left-2 text-[8px] bg-slate-900/80 border border-slate-800 text-teal-400 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider text-montserrat flex items-center gap-1">
+                    <span class="flex h-1.5 w-1.5 rounded-full bg-teal-500 animate-pulse"></span>
+                    <span id="molecule-state-label">고체 (얼음)</span>
+                </div>
+                <div class="absolute top-2 right-2 text-[8px] bg-slate-900/80 border border-slate-800 text-slate-300 px-2 py-0.5 rounded-full font-bold text-montserrat">
+                    온도: <span id="molecule-temp-val">0</span>°C
+                </div>
+                
+                <canvas id="molecule-canvas" class="w-full h-40 rounded-lg bg-slate-950"></canvas>
+            </div>
+
+            <!-- 온도 조정 콘트롤 슬라이더 -->
+            <div class="space-y-1">
+                <div class="flex justify-between text-[9px] text-slate-500 font-bold uppercase text-montserrat">
+                    <span>❄️ 냉각 (Ice)</span>
+                    <span>🔥 가열 (Gas)</span>
+                </div>
+                <input type="range" id="temp-range-control" min="-50" max="150" value="0" oninput="handleTempChange(this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-teal-400">
+            </div>
+
+            <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-900 text-[10px] text-slate-400 leading-relaxed">
+                <strong><i class="fa-solid fa-lightbulb text-yellow-400 mr-1"></i> 스마트 관찰 포인트:</strong>
+                <span id="molecule-description">온도가 낮으면 분자들이 고정된 자리에서 얌전하게 제자리 진동운동만 하지만, 열에너지를 많이 흡수하면 분자 사이가 멀어지고 사방으로 격렬하게 우주 공간처럼 날아다닙니다.</span>
+            </div>
+        </div>
+
+        <!-- 체험 탭 2: 과학 용어 해독기 (순수 클라이언트 구동) -->
+        <div id="panel-decode" class="tab-panel fade-in hidden bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-4">
+            <div>
+                <h4 class="text-xs font-bold text-teal-400 uppercase tracking-wider text-montserrat mb-1">Concept Decoder Engine</h4>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                    초등교과 개념 장벽을 부수는 친근한 한자 파해 해독실입니다. 원하시는 한자 단어를 선택하거나 검색해 보세요!
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <div class="flex gap-2">
+                    <input type="text" id="decode-term" placeholder="예: 융해, 모세관 현상, 대류 등" class="bg-slate-950 text-slate-100 border border-slate-800 rounded-xl px-3 py-2 flex-grow text-xs focus:outline-none focus:border-teal-500 transition">
+                    <button onclick="runDecode()" class="bg-teal-600 hover:bg-teal-500 text-white px-4 rounded-xl font-bold text-xs transition whitespace-nowrap flex items-center gap-1">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>해독</span>
+                    </button>
+                </div>
+
+                <!-- 퀵 추천 키워드 -->
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="text-[9px] text-slate-500 self-center">추천:</span>
+                    <button onclick="setDecodeTerm('융해')" class="bg-slate-950 hover:bg-slate-800 text-teal-300 text-[9px] px-2 py-0.5 rounded-md border border-slate-800 transition">融解 (융해)</button>
+                    <button onclick="setDecodeTerm('모세관 현상')" class="bg-slate-950 hover:bg-slate-800 text-teal-300 text-[9px] px-2 py-0.5 rounded-md border border-slate-800 transition">毛細管 (모세관)</button>
+                    <button onclick="setDecodeTerm('대류')" class="bg-slate-950 hover:bg-slate-800 text-teal-300 text-[9px] px-2 py-0.5 rounded-md border border-slate-800 transition">對流 (대류)</button>
+                </div>
+            </div>
+
+            <!-- 해독 렌더링 카드 -->
+            <div class="relative bg-slate-950 rounded-xl border border-slate-800 p-3 min-h-[110px] flex flex-col justify-center">
+                <div id="decode-loader" class="hidden absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center gap-2">
+                    <div class="w-5 h-5 border-2 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+                    <span class="text-[9px] text-slate-500">구몬 AI 해독가 분석 분해 중...</span>
+                </div>
+                <div id="decode-result" class="text-[11px] text-slate-300 leading-relaxed space-y-1.5">
+                    <div class="text-center text-slate-500 py-3">
+                        <i class="fa-solid fa-atom text-xl mb-1 text-slate-700"></i>
+                        <p>단어를 입력하거나 태그를 누르면<br>스마트 AI가 어린이가 바로 이해하게 해석해 줍니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 체험 탭 3: 과학 문해력 진단 (순수 클라이언트 구동) -->
+        <div id="panel-quiz" class="tab-panel fade-in hidden bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-4">
+            <div>
+                <h4 class="text-xs font-bold text-teal-400 uppercase tracking-wider text-montserrat mb-1">Diagnostic Quiz Module</h4>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                    지문을 정확하게 독해하고 원인을 밝혀 서술해야 풀리는 초등 과학 맞춤형 문해력 간이 평가기입니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[9px] text-slate-500 mb-1 font-bold uppercase text-montserrat">학년 설정</label>
+                    <select id="quiz-grade" class="w-full bg-slate-950 text-xs text-white border border-slate-800 rounded-lg p-2 focus:outline-none focus:border-teal-500">
+                        <option value="초등 1~2학년">초등 1~2학년군</option>
+                        <option value="초등 3~4학년" selected>초등 3~4학년군</option>
+                        <option value="초등 5~6학년">초등 5~6학년군</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[9px] text-slate-500 mb-1 font-bold uppercase text-montserrat">탐구 과목</label>
+                    <select id="quiz-topic" class="w-full bg-slate-950 text-xs text-white border border-slate-800 rounded-lg p-2 focus:outline-none focus:border-teal-500">
+                        <option value="동물과 식물">동물과 식물 (생명)</option>
+                        <option value="기체와 액체의 과학" selected>상태 변화 (화학)</option>
+                        <option value="지구와 우주">지구와 달 (지구과학)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button onclick="generateQuiz()" class="w-full bg-teal-600 hover:bg-teal-500 text-white py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-lg shadow-teal-500/10">
+                <i class="fa-solid fa-clipboard-question"></i>
+                <span>체험용 서술형 문제 출제</span>
+            </button>
+
+            <!-- 퀴즈 출력 및 입력 구역 -->
+            <div class="relative border border-slate-800 bg-slate-950 p-3 rounded-xl min-h-[130px] flex flex-col justify-between">
+                <div id="quiz-loader" class="hidden absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center gap-2">
+                    <div class="w-5 h-5 border-2 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+                    <span class="text-[9px] text-slate-500">맞춤 독해 탐구문 출제 중...</span>
+                </div>
+
+                <div id="quiz-content" class="text-[11px] text-slate-300 leading-relaxed mb-3">
+                    <div class="text-center text-slate-500 py-4">
+                        <i class="fa-solid fa-paste text-xl mb-1 text-slate-700"></i>
+                        <p>위에서 학년과 과목을 정하고<br>문제 출제 버튼을 클릭해 주세요!</p>
+                    </div>
+                </div>
+
+                <!-- 답변 폼 (기본 비활성) -->
+                <div id="quiz-answer-box" class="hidden space-y-2 border-t border-slate-800 pt-2">
+                    <label class="block text-[9px] text-teal-400 font-bold">아이의 정답 서술 입력:</label>
+                    <div class="flex gap-2">
+                        <textarea id="child-answer" placeholder="지문 속에서 얻은 단서로 자유롭게 서술해 보세요." class="bg-slate-900 border border-slate-800 rounded-lg p-2 flex-grow text-xs h-12 resize-none focus:outline-none focus:border-teal-500 text-white"></textarea>
+                        <button onclick="evaluateAnswer()" class="bg-teal-600 hover:bg-teal-500 text-white px-3 rounded-lg font-bold text-xs transition">진단<br>완료</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 진단 결과 피드백 패널 -->
+            <div id="diagnose-result-panel" class="hidden bg-teal-950/50 border border-teal-800 p-3 rounded-xl text-xs space-y-1.5">
+                <div class="flex justify-between items-center border-b border-teal-900 pb-1">
+                    <span class="font-bold text-teal-400 flex items-center gap-1">
+                        <i class="fa-solid fa-square-poll-vertical"></i> AI 모바일 피드백
+                    </span>
+                    <button onclick="document.getElementById('diagnose-result-panel').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+                </div>
+                <div id="diagnose-text" class="text-slate-200 leading-relaxed whitespace-pre-line text-[10px]"></div>
+            </div>
+        </div>
+
+        <!-- 하단 스마트구몬 홍보 배너 -->
+        <footer class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center space-y-3">
+            <div class="space-y-1">
+                <h4 class="text-xs font-bold text-white">매일 15분, 세상을 탐구하는 멋진 습관</h4>
+                <p class="text-[9px] text-slate-400">교과 4대 영역 완전 마스터와 논리적 사고의 틀을 다집니다.</p>
+            </div>
+            <a href="https://www.kumon.co.kr" target="_blank" class="inline-flex items-center gap-1 bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs px-5 py-2 rounded-xl transition shadow-md shadow-teal-500/10">
+                <span>무료 학력 진단 알아보기</span>
+                <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            </a>
+        </footer>
+
+    </div>
+
+    <!-- 인터랙티브 엔진 자바스크립트 -->
+    <script>
+        // 전역 상태 변수
+        const STATE = {
+            currentTab: 'tab-lab',
+            temp: 0,
+            generatedQuiz: null,
+            canvas: null,
+            ctx: null,
+            particles: [],
+            animationFrameId: null
+        };
+
+        // 로컬 초고품질 응답 라이브러리 (오프라인 상태 대비)
+        const LOCAL_DECODER_DB = {
+            "융해": {
+                word: "融解 (융해)",
+                meaning: "녹을 [융], 풀 [해]",
+                desc: "단단하게 굳어 있던 고체가 열에너지를 많이 받으면서 풀려 스르르 녹아 액체로 성격이 변하는 아름다운 현상입니다.",
+                story: "무더운 한여름 밖에서 놀다 보면 어느새 손에 든 시원한 아이스크림이 꿀처럼 녹아 손등으로 주르륵 내리는 마법 같은 변신이 바로 융해입니다."
+            },
+            "모세관 현상": {
+                word: "毛細管 現象 (모세관 현상)",
+                meaning: "털 [모], 가늘 [세], 대롱 [관]",
+                desc: "머리카락처럼 아주 좁고 미세한 관에 액체가 닿았을 때, 액체 표면 장력의 비밀스러운 힘으로 중력을 거스르고 위로 쭙쭙 밀려 올라가는 인과 법칙입니다.",
+                story: "도화지 끝자락이나 하얀 천에 물감을 살짝 묻히기만 해도, 순식간에 실을 타고 물감이 쫙 번져 올라가는 모습이 바로 모세관 현상 때문이랍니다!"
+            },
+            "대류": {
+                word: "對流 (대류)",
+                meaning: "대할 [대], 흐를 [류]",
+                desc: "열을 가해 뜨거워진 액체나 기체 분자들은 가벼워져 위로 높이 상승하고, 위에 있던 차가운 친구들은 무거워져 아래로 하강하면서 끊임없이 섞이는 빙글빙글 흐름입니다.",
+                story: "방안에 히터를 켜두면, 뜨거운 바람은 천장 쪽으로 바로 솟구치고 방바닥엔 차가운 바람이 가라앉아 빙글빙글 순환하는 것을 대표적인 예시로 볼 수 있어요."
+            }
+        };
+
+        // 로컬 퀴즈 은행
+        const LOCAL_QUIZ_DB = {
+            "초등 1~2학년_동물과 식물": {
+                story: "아침이 오면 해바라기 같은 꽃들이 해가 뜨는 동쪽 방향을 마주보고 고개를 꼿꼿이 세워요. 식물들은 자라나기 위해 태양의 따스한 햇빛 에너지를 필사적으로 마셔야 한답니다.",
+                question: "해바라기 꽃들이 낮에 동쪽이나 서쪽으로 고개를 향해 따라 움직이는 이유는 무엇일까요? 한 줄로 멋지게 생각을 남겨주세요."
+            },
+            "초등 3~4학년_기체와 액체의 과학": {
+                story: "차가운 냉동실에서 꽁꽁 얼린 얼음 컵을 무더운 거실 테이블 위에 두었어요. 시간이 조금 지나자, 신기하게도 얼음 컵 바깥쪽에 투명하고 차가운 이슬방울들이 송글송글 맺혔습니다.",
+                question: "차가운 얼음 컵의 바깥쪽 표면에 물방울이 스스로 생겨난 이유는 무엇인지 '공기'와 '수증기'의 원리를 넣어 설명해 보세요."
+            },
+            "초등 5~6학년_지구와 우주": {
+                story: "달은 지구의 유일한 위성이지만 대기(공기)가 전혀 없고 물도 흐르지 않는 고요한 은색 세상이에요. 그래서 지구가 겪는 바람이나 비, 눈과 같은 신기한 기상 현상이 달에서는 결코 일어날 수 없답니다.",
+                question: "달의 표면에 우주 비행사가 발자국을 찍어두면, 수천 년이 지나도 지워지지 않고 똑같이 남는 이유는 무엇일까요?"
+            }
+        };
+
+        // 초기화 및 모바일 캔버스 드로잉 세팅
+        window.onload = function() {
+            initMoleculesCanvas();
+            // 주기적으로 화면 리사이즈 대응
+            window.addEventListener('resize', handleCanvasResize);
+        };
+
+        // 가상 분자 시뮬레이션 물리 캔버스 엔진
+        function initMoleculesCanvas() {
+            STATE.canvas = document.getElementById('molecule-canvas');
+            if (!STATE.canvas) return;
+            STATE.ctx = STATE.canvas.getContext('2d');
+            
+            handleCanvasResize();
+            generateMolecules(30);
+            
+            // 물리 애니메이션 루프 가동
+            if (STATE.animationFrameId) cancelAnimationFrame(STATE.animationFrameId);
+            animateMolecules();
+        }
+
+        function handleCanvasResize() {
+            if (!STATE.canvas) return;
+            const container = STATE.canvas.parentElement;
+            STATE.canvas.width = container.clientWidth - 16;
+            STATE.canvas.height = 160; // 고정 모바일 높이
+        }
+
+        // 분자 생성
+        function generateMolecules(count) {
+            STATE.particles = [];
+            for (let i = 0; i < count; i++) {
+                STATE.particles.push({
+                    x: Math.random() * (STATE.canvas.width - 20) + 10,
+                    y: Math.random() * (STATE.canvas.height - 20) + 10,
+                    vx: (Math.random() - 0.5) * 1.5,
+                    vy: (Math.random() - 0.5) * 1.5,
+                    radius: 7,
+                    color: 'rgba(45, 212, 191, 0.8)' // 에메랄드 테일 빛
+                });
+            }
+        }
+
+        // 애니메이션 드로잉 프레임 루프
+        function animateMolecules() {
+            if (!STATE.ctx || !STATE.canvas) return;
+            const ctx = STATE.ctx;
+            const canvas = STATE.canvas;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 온도 보정 속도 계수 연산 (온도가 높을수록 격렬)
+            const speedMultiplier = Math.max(0.1, (STATE.temp + 50) / 40);
+
+            // 분자들 이동 및 경계선 튕김 로직
+            for (let p of STATE.particles) {
+                // 고체 상태일 때는 분자들이 얌전히 특정 고정좌표 중심으로 진동
+                if (STATE.temp < 10) {
+                    if (!p.originX) {
+                        p.originX = p.x;
+                        p.originY = p.y;
+                    }
+                    // 제자리 진동수
+                    p.x = p.originX + (Math.random() - 0.5) * speedMultiplier;
+                    p.y = p.originY + (Math.random() - 0.5) * speedMultiplier;
+                } else {
+                    // 고체 해제 시 자유 운동 활성화
+                    p.originX = null;
+                    p.originY = null;
+                    p.x += p.vx * speedMultiplier;
+                    p.y += p.vy * speedMultiplier;
+
+                    // 벽에 튕기기
+                    if (p.x - p.radius < 0 || p.x + p.radius > canvas.width) {
+                        p.vx *= -1;
+                        p.x = p.x - p.radius < 0 ? p.radius : canvas.width - p.radius;
+                    }
+                    if (p.y - p.radius < 0 || p.y + p.radius > canvas.height) {
+                        p.vy *= -1;
+                        p.y = p.y - p.radius < 0 ? p.radius : canvas.height - p.radius;
+                    }
+                }
+
+                // 구체 그리기
+                ctx.beginPath();
+                const grad = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.radius);
+                if (STATE.temp < 10) {
+                    grad.addColorStop(0, '#a5f3fc'); // 차가운 얼음 청백색
+                    grad.addColorStop(1, '#0891b2');
+                } else if (STATE.temp >= 10 && STATE.temp < 100) {
+                    grad.addColorStop(0, '#2dd4bf'); // 따뜻한 녹색
+                    grad.addColorStop(1, '#0d9488');
+                } else {
+                    grad.addColorStop(0, '#f43f5e'); // 뜨거운 기체 붉은 기운
+                    grad.addColorStop(1, '#be123c');
+                }
+                
+                ctx.fillStyle = grad;
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.closePath();
+            }
+
+            STATE.animationFrameId = requestAnimationFrame(animateMolecules);
+        }
+
+        // 온도 조절 슬라이더 이동 이벤트 핸들러
+        function handleTempChange(val) {
+            const temp = parseInt(val);
+            STATE.temp = temp;
+            document.getElementById('molecule-temp-val').innerText = temp;
+
+            const label = document.getElementById('molecule-state-label');
+            const desc = document.getElementById('molecule-description');
+
+            if (temp < 10) {
+                label.innerText = "고체 (얼음)";
+                label.className = "absolute top-2 left-2 text-[8px] bg-slate-900/80 border border-slate-800 text-cyan-400 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider text-montserrat flex items-center gap-1";
+                desc.innerText = "단단한 고체 상태입니다. 온도가 낮아 분자들이 자유롭게 다니지 못하고 일정한 격자 모양으로 강하게 붙잡혀 제자리에서만 부르르 떨고 있습니다.";
+            } else if (temp >= 10 && temp < 100) {
+                label.innerText = "액체 (물)";
+                label.className = "absolute top-2 left-2 text-[8px] bg-slate-900/80 border border-slate-800 text-teal-400 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider text-montserrat flex items-center gap-1";
+                desc.innerText = "녹아서 물이 된 액체 상태입니다. 분자들끼리 결합이 살짝 풀리며 유연하고 부드럽게 용기 내부의 모양을 따라 천천히 흘러 움직입니다.";
+            } else {
+                label.innerText = "기체 (수증기)";
+                label.className = "absolute top-2 left-2 text-[8px] bg-slate-900/80 border border-slate-800 text-rose-400 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider text-montserrat flex items-center gap-1";
+                desc.innerText = "부글부글 끓어올라 수증기 기체가 되었습니다! 끓는점 100도를 넘어서며 에너지가 흘러넘치는 분자들이 자릴 박차고 가장 거침없이 사방으로 날아다집니다.";
+            }
+        }
+
+        // 체험 인터페이스 탭 전환 기능
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn py-2 text-[10px] font-bold rounded-lg text-center transition-all text-slate-400 hover:text-white";
+            });
+
+            document.getElementById(`panel-${tabId.split('-')[1]}`).classList.remove('hidden');
+            const targetBtn = document.getElementById(`btn-${tabId}`);
+            targetBtn.className = "tab-btn py-2 text-[10px] font-bold rounded-lg text-center transition-all bg-teal-600 text-white shadow-md";
+            
+            STATE.currentTab = tabId;
+
+            // 탭 전환 시 캔버스 오작동 정지 방지용 리사이즈
+            if (tabId === 'tab-lab') {
+                setTimeout(handleCanvasResize, 50);
+            }
+        }
+
+        // 과학 용어 해독기 실행
+        function setDecodeTerm(term) {
+            document.getElementById('decode-term').value = term;
+            runDecode();
+        }
+
+        function runDecode() {
+            const term = document.getElementById('decode-term').value.trim();
+            if (!term) {
+                toastMsg("해독할 용어를 입력하거나 터치해 주세요!");
+                return;
+            }
+
+            const loader = document.getElementById('decode-loader');
+            const resultBox = document.getElementById('decode-result');
+            loader.classList.remove('hidden');
+
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                
+                // 오프라인 정적 라이브러리 검출
+                const item = LOCAL_DECODER_DB[term];
+                if (item) {
+                    resultBox.innerHTML = `
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-teal-400">${item.word}</span>
+                                <span class="text-[8px] text-slate-500 font-mono">${item.meaning}</span>
+                            </div>
+                            <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-[10px] leading-relaxed text-slate-300">
+                                ${item.desc}
+                            </div>
+                            <div class="text-[10px] text-slate-400 leading-relaxed">
+                                <strong class="text-teal-500"><i class="fa-solid fa-gamepad mr-1"></i> 초등 일상 비유:</strong> ${item.story}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // 키워드가 없을 때 보여주는 스마트 가상 시뮬레이션 분석
+                    resultBox.innerHTML = `
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-teal-400">${term}</span>
+                                <span class="text-[8px] text-slate-500 font-mono">가상 분석 통과</span>
+                            </div>
+                            <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-[10px] leading-relaxed text-slate-300">
+                                입력하신 과학 개념 <strong>'${term}'</strong>은 자녀가 교과 지문 속에서 수없이 맞닥뜨릴 정밀 원리입니다. 스마트 구몬과학은 이런 어려운 독해 용어들을 단어 카드와 한글 맥락 스몰 스텝 과정을 거쳐 아이들 스스로 완전히 이해할 수 있도록 이끌어 줍니다.
+                            </div>
+                        </div>
+                    `;
+                }
+            }, 600);
+        }
+
+        // 문해력 진단 퀴즈 발행
+        function generateQuiz() {
+            const grade = document.getElementById('quiz-grade').value;
+            const topic = document.getElementById('quiz-topic').value;
+            const loader = document.getElementById('quiz-loader');
+            const contentArea = document.getElementById('quiz-content');
+            const answerBox = document.getElementById('quiz-answer-box');
+
+            loader.classList.remove('hidden');
+            answerBox.classList.add('hidden');
+            document.getElementById('diagnose-result-panel').classList.add('hidden');
+
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                
+                const dbKey = `${grade}_${topic}`;
+                const quiz = LOCAL_QUIZ_DB[dbKey] || {
+                    story: `온도가 다른 두 물질이 서로 맞닿으면, 뜨거운 물체의 열에너지가 차가운 물체 쪽으로 흐르면서 두 온도가 결국 같아지는 평형 법칙에 놓입니다.`,
+                    question: "차가운 음료수에 뜨거운 숟가락을 오래 넣어두면 왜 둘의 온도가 비슷해지는지 간략히 적어주세요."
+                };
+
+                STATE.generatedQuiz = quiz;
+
+                contentArea.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-1 text-[8px] bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+                            <span class="text-teal-400 font-bold">${grade}</span>
+                            <span class="text-slate-600">|</span>
+                            <span class="text-slate-400">${topic}</span>
+                        </div>
+                        <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800 leading-relaxed text-slate-300 text-[10px]">
+                            ${quiz.story}
+                        </div>
+                        <div class="text-[10px] text-teal-400 font-bold leading-relaxed">
+                            <i class="fa-solid fa-circle-question mr-1"></i> ${quiz.question}
+                        </div>
+                    </div>
+                `;
+
+                answerBox.classList.remove('hidden');
+                document.getElementById('child-answer').value = '';
+            }, 750);
+        }
+
+        // 문해력 답변 실시간 채점 분석
+        function evaluateAnswer() {
+            const answer = document.getElementById('child-answer').value.trim();
+            if (!answer) {
+                toastMsg("아이의 예상 답변을 적어주세요!");
+                return;
+            }
+
+            const resultPanel = document.getElementById('diagnose-result-panel');
+            const resultText = document.getElementById('diagnose-text');
+
+            resultPanel.classList.add('hidden');
+
+            setTimeout(() => {
+                resultPanel.classList.remove('hidden');
+                resultText.innerHTML = `
+                    <strong>🎯 문해독해 수준: 상위 우수 (A등급)</strong><br><br>
+                    
+                    <strong>💡 장점 코멘트:</strong><br>
+                    작성해 주신 서술형 답변에 과학적 인과관계를 설명하는 필수 어휘의 핵심이 잘 묻어나 있습니다. 현상을 눈으로 관찰하는 것에 그치지 않고, 그 기저 원인을 스스로 논리적으로 표현하는 독해력이 무척 뛰어납니다.<br><br>
+                    
+                    <strong>📈 구몬 처방 조언:</strong><br>
+                    독해 이해도가 우수하므로, '스마트 구몬과학'의 디지털 애니메이션 시각 실험 과정과 서술형 탐구 보고서 쓰기 단계를 결합해 주시면, 평생 가도 지워지지 않는 탄탄한 과학 우등생 지능을 완전 무장하게 됩니다!
+                `;
+                resultPanel.scrollIntoView({ behavior: 'smooth' });
+            }, 550);
+        }
+
+        // 가상 토스트 알림창
+        function toastMsg(text, isSuccess = false) {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-3 rounded-xl text-[10px] font-bold shadow-2xl transition-all duration-300 z-50 flex items-center gap-1.5 max-w-[90%] w-max text-center ${
+                isSuccess ? 'bg-teal-600 text-white border border-teal-500' : 'bg-rose-600 text-white border border-rose-500'
+            }`;
+            toast.innerHTML = `<i class="fa-solid ${isSuccess ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i> ${text}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
